@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Rajdhani:wght@300;400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: transparent;
+    color: var(--color-text-primary);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+  }
+
+  .page { padding: 2rem 1.5rem 3rem; }
+
+  /* HERO SECTION */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2.5rem 1rem 2rem;
+    position: relative;
+  }
+
+  .logo-ring {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .wordmark {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #9B59E8 0%, #C084F5 40%, #7C3AED 70%, #A78BFA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #9B59E8, transparent);
+    margin: 0 auto 2rem;
+  }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 1rem;
+  }
+
+  /* COLOR PALETTE */
+  .palette-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .colors {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .color-swatch {
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .color-swatch:hover { transform: translateY(-3px); }
+
+  .swatch-block {
+    height: 64px;
+  }
+
+  .swatch-info {
+    padding: 6px 8px;
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-tertiary);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .swatch-name {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--color-text-primary);
+    display: block;
+  }
+
+  .swatch-hex {
+    font-size: 10px;
+    color: var(--color-text-tertiary);
+    font-family: monospace;
+  }
+
+  /* TYPOGRAPHY */
+  .type-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .type-card {
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 10px;
+  }
+
+  .type-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .type-display {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, #9B59E8, #C084F5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+
+  .type-heading {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--color-text-primary);
+    text-transform: uppercase;
+  }
+
+  .type-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--color-text-secondary);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .type-accent {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+  }
+
+  /* MOTTO */
+  .motto-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .motto-card {
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-tertiary);
+    border-left: 3px solid #9B59E8;
+    border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0;
+    padding: 1.5rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .motto-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    color: #9B59E8;
+    opacity: 0.15;
+    line-height: 1;
+  }
+
+  .motto-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-text-primary);
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+
+  .motto-sub {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+  }
+
+  /* USAGE CARDS */
+  .usage-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .usage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .usage-card {
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .usage-card:hover {
+    border-color: #9B59E8;
+    transform: translateY(-2px);
+  }
+
+  .usage-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #9B59E8, #C084F5);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .usage-card:hover::before { opacity: 1; }
+
+  .usage-icon {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .usage-name {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+    margin-bottom: 3px;
+  }
+
+  .usage-desc {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    line-height: 1.4;
+  }
+
+  /* HANDLES */
+  .handles-section {
+    margin-bottom: 2rem;
+  }
+
+  .handle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+
+  .handle-platform {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .handle-value {
+    font-family: monospace;
+    font-size: 13px;
+    color: #9B59E8;
+    font-weight: 600;
+  }
+
+  /* LOGO SHOWCASE */
+  .logo-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .logo-variants {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .logo-variant {
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-dark {
+    background: #0D0A1A;
+    border-color: #2A1F4A;
+  }
+
+  .lv-wordmark-light {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #7C3AED, #A78BFA);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .lv-wordmark-dark {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #C084F5, #E9D5FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .lv-sub {
+    font-size: 8px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+  }
+
+  .lv-sub-dark {
+    font-size: 8px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #6B5A8A;
+  }
+
+  .logo-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-top: 4px;
+  }
+
+  .logo-label-dark {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #3D2D5A;
+    margin-top: 4px;
+  }
+</style>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-ring">
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9B59E8"/>
+            <stop offset="50%" stop-color="#C084F5"/>
+            <stop offset="100%" stop-color="#7C3AED"/>
+          </linearGradient>
+        </defs>
+        <!-- Outer ring -->
+        <circle cx="60" cy="60" r="54" fill="none" stroke="url(#ringGrad)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+        <!-- Inner ring -->
+        <circle cx="60" cy="60" r="44" fill="none" stroke="url(#ringGrad)" stroke-width="1" opacity="0.3"/>
+        <!-- N mark -->
+        <g transform="translate(60,60)">
+          <line x1="-14" y1="16" x2="-14" y2="-16" stroke="url(#ringGrad)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="14" y1="16" x2="14" y2="-16" stroke="url(#ringGrad)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="-14" y1="-16" x2="14" y2="16" stroke="url(#ringGrad)" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <!-- Dots at cardinal points -->
+        <circle cx="60" cy="6" r="2.5" fill="#9B59E8" opacity="0.8"/>
+        <circle cx="114" cy="60" r="2.5" fill="#C084F5" opacity="0.8"/>
+        <circle cx="60" cy="114" r="2.5" fill="#9B59E8" opacity="0.8"/>
+        <circle cx="6" cy="60" r="2.5" fill="#7C3AED" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <div class="wordmark">NEXVARA</div>
+    <div class="tagline">Power · Purpose · Truth · Gift</div>
+    <div class="hero-divider"></div>
+  </div>
+
+  <!-- COLOR PALETTE -->
+  <div class="palette-section">
+    <div class="section-title">Color Palette</div>
+    <div class="colors">
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#7C3AED;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Nexvara</span>
+          <span class="swatch-hex">#7C3AED</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#C084F5;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Aura</span>
+          <span class="swatch-hex">#C084F5</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#0D0A1A;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Void</span>
+          <span class="swatch-hex">#0D0A1A</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#E9D5FF;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Mist</span>
+          <span class="swatch-hex">#E9D5FF</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#2A1F4A;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Dusk</span>
+          <span class="swatch-hex">#2A1F4A</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="type-section">
+    <div class="section-title">Typography</div>
+    <div class="type-card">
+      <div class="type-label">Display · Rajdhani Bold</div>
+      <div class="type-display">NEXVARA</div>
+    </div>
+    <div class="type-card">
+      <div class="type-label">Heading · Rajdhani Semibold</div>
+      <div class="type-heading">Tech. Power. Identity.</div>
+    </div>
+    <div class="type-card">
+      <div class="type-label">Body · Cormorant Garamond Italic</div>
+      <div class="type-body">She wasn't named — she was chosen. Born to connect, built to lead.</div>
+    </div>
+    <div class="type-card">
+      <div class="type-label">Caption · Rajdhani Regular</div>
+      <div class="type-accent">The link between who she was and everything she was born to become</div>
+    </div>
+  </div>
+
+  <!-- LOGO VARIANTS -->
+  <div class="logo-section">
+    <div class="section-title">Logo Variants</div>
+    <div class="logo-variants">
+      <div class="logo-variant">
+        <svg width="36" height="36" viewBox="0 0 36 36">
+          <circle cx="18" cy="18" r="16" fill="none" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.6"/>
+          <line x1="10" y1="24" x2="10" y2="12" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="26" y1="24" x2="26" y2="12" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="10" y1="12" x2="26" y2="24" stroke="#A78BFA" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="lv-wordmark-light">NEXVARA</div>
+        <div class="lv-sub">est. 2026</div>
+        <div class="logo-label">Primary · Light</div>
+      </div>
+      <div class="logo-variant logo-dark">
+        <svg width="36" height="36" viewBox="0 0 36 36">
+          <circle cx="18" cy="18" r="16" fill="none" stroke="#C084F5" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.6"/>
+          <line x1="10" y1="24" x2="10" y2="12" stroke="#C084F5" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="26" y1="24" x2="26" y2="12" stroke="#C084F5" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="10" y1="12" x2="26" y2="24" stroke="#E9D5FF" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="lv-wordmark-dark">NEXVARA</div>
+        <div class="lv-sub-dark">est. 2026</div>
+        <div class="logo-label-dark">Primary · Dark</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAL MOTTO -->
+  <div class="motto-section">
+    <div class="section-title">Personal Motto</div>
+    <div class="motto-card">
+      <div class="motto-text">"I am the link. I am the gift. I am Nexvara."</div>
+      <div class="motto-sub">Your forever identity · 2026</div>
+    </div>
+  </div>
+
+  <!-- USE CASES -->
+  <div class="usage-section">
+    <div class="section-title">Brand Uses</div>
+    <div class="usage-grid">
+      <div class="usage-card" onclick="sendPrompt('Give me Nexvara username ideas for gaming')">
+        <div class="usage-icon">🎮</div>
+        <div class="usage-name">Gaming</div>
+        <div class="usage-desc">NexvaraGG · Nexvara_ · xNexvara</div>
+      </div>
+      <div class="usage-card" onclick="sendPrompt('Give me Nexvara social media bio ideas')">
+        <div class="usage-icon">✨</div>
+        <div class="usage-name">Social</div>
+        <div class="usage-desc">@nexvara across all platforms</div>
+      </div>
+      <div class="usage-card" onclick="sendPrompt('Give me Nexvara fashion brand ideas')">
+        <div class="usage-icon">👗</div>
+        <div class="usage-name">Fashion</div>
+        <div class="usage-desc">Nexvara Studio · Nexvara Wear</div>
+      </div>
+      <div class="usage-card" onclick="sendPrompt('Give me Nexvara tech brand ideas')">
+        <div class="usage-icon">💻</div>
+        <div class="usage-name">Tech</div>
+        <div class="usage-desc">Nexvara Labs · Nexvara Dev</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HANDLES -->
+  <div class="handles-section">
+    <div class="section-title">Suggested Handles</div>
+    <div class="handle-row">
+      <span class="handle-platform">Instagram</span>
+      <span class="handle-value">@nexvara</span>
+    </div>
+    <div class="handle-row">
+      <span class="handle-platform">TikTok</span>
+      <span class="handle-value">@nexvara</span>
+    </div>
+    <div class="handle-row">
+      <span class="handle-platform">X / Twitter</span>
+      <span class="handle-value">@nexvara</span>
+    </div>
+    <div class="handle-row">
+      <span class="handle-platform">Website</span>
+      <span class="handle-value">nexvara.com</span>
+    </div>
+  </div>
+
+</div>
